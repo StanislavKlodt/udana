@@ -8,7 +8,7 @@ x-udana: &udana
 
 services:
   database:
-    image: postgres:16
+    image: postgres:17
     environment:
       POSTGRES_DB: udana
       POSTGRES_USER: udana
