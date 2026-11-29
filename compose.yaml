@@ -1,0 +1,63 @@
+x-udana: &udana
+  image: udana-web:local
+  build: ./web
+  environment:
+    DATABASE_URL: postgresql://udana:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@database:5432/udana?sslmode=disable
+    WORK_APP_ORIGIN: ${WORK_APP_ORIGIN:?set WORK_APP_ORIGIN}
+    WORK_OWNER_EMAIL: ${WORK_OWNER_EMAIL:-admin@example.invalid}
+
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: udana
+      POSTGRES_USER: udana
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, udana, -d, udana]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *udana
+    command: [npm, run, db:migrate]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  web:
+    <<: *udana
+    environment:
+      DATABASE_URL: postgresql://udana:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@database:5432/udana?sslmode=disable
+      WORK_APP_ORIGIN: ${WORK_APP_ORIGIN:?set WORK_APP_ORIGIN}
+      WORK_OWNER_EMAIL: ${WORK_OWNER_EMAIL:-admin@example.invalid}
+      WORK_SETUP_TOKEN: ${WORK_SETUP_TOKEN:-}
+    ports:
+      - '${UDANA_WEB_BIND:-127.0.0.1}:${UDANA_WEB_PORT:-3000}:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  automation:
+    <<: *udana
+    command: [node, worker/automation-worker.cjs]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  csv:
+    <<: *udana
+    command: [node, worker/csv-worker.cjs]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

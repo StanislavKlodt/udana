@@ -1,0 +1,42 @@
+.avatar{aspect-ratio:1;overflow:hidden}
+.member-profile{padding:32px;min-height:100%;background:#171717}
+.member-profile-header{display:flex;align-items:center;gap:36px;min-height:120px}
+.member-profile-header h1{font-size:32px;line-height:40px;font-weight:400;margin:0 0 10px}
+.member-contact{color:#a0a0a0;font-size:14px;display:flex;gap:12px;margin-bottom:12px}
+.member-contact a{display:inline-flex;align-items:center;gap:6px}
+.member-role{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 6px}
+.member-profile-actions{display:flex;gap:12px;margin:24px 0 32px}
+.assign-split{display:inline-flex}
+.assign-split .outline-button{height:36px;font-size:14px;border-radius:6px 0 0 6px;padding:7px 12px;gap:7px}
+.assign-split .outline-button:last-child{border-radius:0 6px 6px 0;border-left:0;padding:7px}
+.member-profile-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(240px,1fr);gap:32px;align-items:start}
+.member-profile-main{min-width:0;display:grid;gap:32px}
+.member-tasks-card .widget-head{margin-bottom:16px}
+.member-profile .widget h2{margin:0;font-size:20px;font-weight:500}
+.member-tasks-card .widget-head>.outline-button{color:#eee;font-size:12px;height:28px;flex-shrink:0}
+.member-task-tabs{display:flex;align-items:center;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.member-task-tabs>button{font-size:14px;font-weight:500;color:#aaa;padding:4px 8px;border-radius:6px;min-height:28px}
+.member-task-tabs>button.active{background:#102054;color:#7b9aeb}
+.member-task-row{display:flex;align-items:center;gap:8px;min-height:38px;border-bottom:1px solid #343434}
+.member-task-row .task-title{font-size:14px;line-height:20px}
+.member-task-projects{display:flex;max-width:160px;gap:4px;flex-shrink:0;overflow:hidden}
+.member-task-projects .project-chip{max-width:96px;font-size:12px;background:#363636;border-radius:4px;padding:2px 4px}
+.member-task-projects .project-icon{width:14px;height:14px}
+.member-task-row>.task-person-picker{flex:0 0 auto}
+.member-task-row .task-date-picker{font-size:12px;min-width:35px}
+.member-projects-card>p{font-size:12px;margin:12px 0;color:#aaa}
+.member-project-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin:20px 0}
+.member-project-cards>button{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px;text-align:left}
+.member-project-cards>button>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.member-project-cards .project-icon{width:32px;height:32px;flex:0 0 32px}
+.member-summary dl{margin:24px 0}
+.member-summary dl>div{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #3c3c3c}
+.member-summary dt{font-size:14px;color:#aaa}
+.member-summary dd{font-size:20px}
+.member-task-heading .heading-title>.avatar{margin-right:0}
+.member-task-heading .heading-actions>.outline-button{height:28px}
+.member-full-task-table .task-table .name-column{width:60%}
+.member-full-task-table .task-table .due-column{width:140px}
+.member-full-task-table .task-table .projects-column{width:auto}
+@media(max-width:1100px){.member-profile-grid{grid-template-columns:minmax(0,1fr)}.member-summary{display:none}.member-profile{padding:24px}.member-profile-grid,.member-profile-main{gap:24px}}
+@media(max-width:600px){.member-profile{padding:20px 16px}.member-profile-header{gap:20px}.member-profile-header>.avatar{width:80px!important;height:80px!important;font-size:30px!important}.member-profile-header h1{font-size:26px}.member-tasks-card .widget-head{flex-wrap:wrap}.member-task-projects{max-width:88px}.member-project-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

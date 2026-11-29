@@ -1,0 +1,10 @@
+.project-export-menu{min-width:240px;background:var(--card);color:var(--foreground);border:1px solid var(--border);font-size:14px;z-index:90}
+.project-export-dialog fieldset{border:0;padding:0;display:flex;flex-direction:column;gap:12px;margin:6px 0}
+.project-export-dialog legend{font-weight:600;margin-bottom:14px}
+.project-export-dialog fieldset>label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:10px;font-weight:400}
+.project-export-dialog input[type=radio],.project-export-dialog input[type=checkbox]{width:16px;height:16px;margin:0;flex:none;accent-color:#5579c6}
+.project-export-dialog small{color:var(--muted-foreground)}
+.project-export-dialog footer{display:flex;justify-content:flex-end;gap:12px;margin-top:12px}
+.project-export-dialog .time-report-day{flex:1}
+.project-export-dialog[data-slot=dialog-content]{max-height:calc(100dvh - 32px);overflow:auto}
+body:has(.project-export-dialog[data-state="open"]) .running-work-time{z-index:40}

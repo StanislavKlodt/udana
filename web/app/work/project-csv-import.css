@@ -1,0 +1,26 @@
+.csv-import-dialog[data-slot=dialog-content]{width:min(960px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;gap:14px;padding:24px}
+.csv-import-body{overflow:auto;min-height:0;overscroll-behavior:contain;padding-right:4px}
+.csv-import-dialog fieldset{border:0;padding:0;min-width:0}
+.csv-import-dialog h3{font-weight:600;margin:16px 0 8px}
+.csv-import-dialog p{margin:8px 0;line-height:1.5}
+.csv-drop{border:1px dashed var(--border);padding:20px;min-height:100px;display:flex;align-items:center;gap:12px}
+.csv-import-dialog select,.csv-import-dialog input{min-width:0;max-width:100%;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:6px;padding:8px}
+.csv-import-dialog label{gap:8px}
+.csv-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.csv-mapping-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.csv-mapping-row small{display:block;color:var(--muted-foreground);overflow-wrap:anywhere;font-weight:400;margin-top:4px}
+.csv-mapping-row strong{overflow-wrap:anywhere}
+.csv-new-field{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,1fr);gap:8px}
+.csv-member{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;overflow-wrap:anywhere;margin:10px 0}
+.csv-recovery{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px}
+.csv-recovery button{margin:6px}
+.csv-job-progress{border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;background:var(--card)}
+.csv-job-progress progress{display:block;width:100%;height:8px;margin:12px 0;accent-color:#5579c6}
+.csv-table-scroll{overflow:auto;max-height:320px}
+.csv-preview table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+.csv-preview th,.csv-preview td{max-width:320px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--border);padding:10px;text-align:left}
+.csv-preview th{position:sticky;top:0;background:var(--card)}
+.csv-preview ul{max-height:180px;overflow:auto;list-style:disc;padding-left:20px}
+.csv-import-dialog footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;flex:none}
+body:has(.csv-import-dialog[data-state=open]) .running-work-time{z-index:40}
+@media(max-width:600px){.csv-import-dialog[data-slot=dialog-content]{padding:16px}.csv-options,.csv-mapping-row,.csv-new-field{grid-template-columns:minmax(0,1fr)}.csv-new-field{grid-column:1}.csv-member{flex-direction:column!important;align-items:stretch}.csv-drop{padding:12px}.csv-import-dialog footer button{flex:1;white-space:nowrap}}

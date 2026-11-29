@@ -1,0 +1,12 @@
+<resources>
+    <style name="UdanaBase" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#FF6B4A</item>
+        <item name="android:windowBackground">#18191B</item>
+        <item name="android:statusBarColor">#18191B</item>
+        <item name="android:navigationBarColor">#18191B</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="UdanaTheme" parent="UdanaBase"/>
+</resources>

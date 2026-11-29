@@ -1,0 +1,4 @@
+import {z} from 'zod';
+export const copyOptionsSchema=z.object({description:z.boolean().default(true),assignee:z.boolean().default(false),subtasks:z.boolean().default(true),attachments:z.boolean().default(true),tags:z.boolean().default(true),collaborators:z.boolean().default(false),projects:z.boolean().default(true),dates:z.boolean().default(false),dependencies:z.boolean().default(true),parent:z.boolean().default(true)});
+export type CopyOptions=z.infer<typeof copyOptionsSchema>;
+export const copyChoices: [keyof CopyOptions,string][]=[['description','Описание'],['assignee','Исполнитель'],['subtasks','Подзадачи'],['attachments','Вложения'],['tags','Теги'],['collaborators','Участники'],['projects','Проекты'],['dates','Срок выполнения'],['dependencies','Зависимые элементы'],['parent','Родительская задача']];

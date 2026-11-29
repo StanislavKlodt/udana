@@ -1,0 +1,14 @@
+'use client';
+import {useState} from 'react';
+import {UserRound,Search,Check} from 'lucide-react';
+import {Popover,PopoverContent,PopoverTrigger} from '@/components/ui/popover';
+import type {WorkData} from '@/lib/work-types';
+import {Avatar} from './ui';
+export function AssigneePicker({value,data,onChange,compact=false,label='Исполнитель',disabled=false}:{value:string|null;data:WorkData;onChange:(id:string|null)=>void;compact?:boolean;label?:string;disabled?:boolean}){
+ const [open,setOpen]=useState(false),[query,setQuery]=useState('');const member=data.members.find(m=>m.id===value);
+ return <Popover open={open} onOpenChange={v=>{setOpen(v);setQuery('');}}><PopoverTrigger asChild><button type="button" className="task-person-picker" aria-label={label+': '+(member?.name||'Без исполнителя')} disabled={disabled}>{member?<><Avatar member={member}/>{!compact&&<span>{member.name}</span>}</>:<><UserRound className="empty-field-icon" size={24}/>{!compact&&<span>Без исполнителя</span>}</>}</button></PopoverTrigger><PopoverContent className="task-picker-menu" align="start"><div className="picker-search"><Search size={16}/><input autoFocus aria-label="Поиск исполнителя" placeholder="Имя участника" value={query} onChange={e=>setQuery(e.target.value)}/></div><button type="button" onClick={()=>{onChange(null);setOpen(false);}}><UserRound size={20}/><span>Без исполнителя</span>{!value&&<Check size={16}/>}</button>{data.members.filter(m=>(m.name+' '+m.email).toLowerCase().includes(query.toLowerCase())).map(m=><button type="button" key={m.id} onClick={()=>{onChange(m.id);setOpen(false);}}><Avatar member={m}/><span>{m.name}<small>{m.email}</small></span>{m.id===value&&<Check size={16}/>}</button>)}{!data.members.some(m=>(m.name+' '+m.email).toLowerCase().includes(query.toLowerCase()))&&<p>Участник не найден</p>}</PopoverContent></Popover>;
+}
+export {DuePicker} from './due-picker';
+export function TaskChooser({data,exclude,onSelect,label,children}:{data:WorkData;exclude?:string[];onSelect:(id:string)=>void;label:string;children:React.ReactNode}){
+ const [open,setOpen]=useState(false),[query,setQuery]=useState('');return <Popover open={open} onOpenChange={setOpen}><PopoverTrigger asChild><button type="button" aria-label={label}>{children}</button></PopoverTrigger><PopoverContent className="task-picker-menu task-chooser" align="start"><input aria-label={label} autoFocus placeholder="Найти задачу…" value={query} onChange={e=>setQuery(e.target.value)}/>{data.tasks.filter(t=>!t.deleted&&!exclude?.includes(t.id)&&t.title.toLowerCase().includes(query.toLowerCase())).slice(0,30).map(t=><button type="button" key={t.id} onClick={()=>{onSelect(t.id);setOpen(false);setQuery('');}}><span>{t.title||'Без названия'}<small>{data.projects.filter(p=>data.links.some(l=>l.task_id===t.id&&l.project_id===p.id)).map(p=>p.name).join(', ')}</small></span></button>)}</PopoverContent></Popover>;
+}

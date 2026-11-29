@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {addPendingTask,retainPendingTasks} from '../lib/pending-task';
+import type {WorkData} from '../lib/work-types';
+const base:WorkData={me:{id:'a',name:'A',email:''},members:[],projects:[],sections:[{id:'s2',project_id:'p',name:'Later',position:2},{id:'s1',project_id:'p',name:'First',position:1}],tasks:[],links:[],comments:[],events:[],inbox:[],portfolios:[],portfolioLinks:[]};
+const draft=addPendingTask(base,{id:'pending',title:'My offline draft',assignee:'a',project_id:'p',due:'2026-10-13',customValues:{priority:'high'}});
+assert.equal(draft.tasks[0].title,'My offline draft');
+assert.equal(draft.links[0].section_id,'s1');
+assert.deepEqual(draft.taskDetails?.pending.customValues,{priority:'high'});
+assert.equal(base.tasks.length,0,'Do not mutate existing state');
+assert.equal(retainPendingTasks(base,draft,new Set(['pending'])).tasks[0].title,'My offline draft','A refresh after failed creation must not remove the draft');
+const remote={...draft,tasks:[{...draft.tasks[0],title:'Canonical server title',version:2}]};
+const merged=retainPendingTasks(remote,draft,new Set(['pending']));
+assert.equal(merged.tasks.length,1,'Successful retry cannot duplicate the row');
+assert.equal(merged.tasks[0].title,'Canonical server title');
+assert.equal(merged.links.length,1);
+assert.equal(retainPendingTasks({...base,me:{...base.me,id:'b'}},draft,new Set(['pending'])).tasks.length,0,'A draft must never cross accounts');
+console.log('PASS: immediate draft, project/section context, failed-refresh preservation, canonical reconciliation, account isolation.');

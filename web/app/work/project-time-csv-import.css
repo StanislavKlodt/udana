@@ -1,0 +1,14 @@
+.time-csv-import-dialog details{border:1px solid var(--border);border-radius:6px;padding:10px;margin:12px 0}
+.time-csv-import-dialog summary{cursor:pointer;font-weight:600}
+.csv-reference-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1fr);gap:12px;padding:10px 0;align-items:center}
+.csv-reference-row>span{overflow-wrap:anywhere}
+.time-csv-choice{z-index:100;width:min(360px,calc(100vw - 40px));background:var(--card);color:var(--foreground);padding:10px}
+.time-csv-choice input{width:100%;padding:8px;border:1px solid var(--border);border-radius:6px}
+.time-csv-choice [role=group]{max-height:260px;overflow:auto;display:flex;flex-direction:column;margin-top:8px}
+.time-csv-choice button{padding:8px;text-align:left;border-radius:6px;white-space:normal;overflow-wrap:anywhere}
+.time-csv-choice button:hover,.time-csv-choice button[aria-pressed=true]{background:var(--accent)}
+.csv-reference-choice{white-space:normal;text-align:left}
+.time-csv-import-dialog nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.time-csv-import-dialog .csv-replace{flex-direction:row;align-items:center;margin:12px 0;font-weight:400}
+.csv-replace input{width:16px;height:16px;flex:none}
+@media(max-width:600px){.csv-reference-row{grid-template-columns:minmax(0,1fr)}}

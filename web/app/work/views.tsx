@@ -1,0 +1,30 @@
+'use client';
+import {isTaskOverdue} from '@/lib/task-schedule';
+import {DuePicker,AssigneePicker} from './task-pickers';
+import {CalendarView,type CalendarControls} from './calendar-view';
+import {DashboardView} from './dashboard-view';
+import {FilesView} from './files-view';
+import {TimelineView} from './timeline-view';
+import {taskCreateContext} from '@/lib/task-create-context';
+import {defaultViewSettings} from '@/lib/view-settings';
+import {ProjectIcon} from './project-icon';
+import {ProjectTaskTable} from './project-task-table';
+import type {ViewSettings} from '@/lib/view-settings';
+import {groupTasks as makeTaskGroups} from '@/lib/task-view';
+import {useState} from 'react';
+import {Plus,MessageSquare} from 'lucide-react';
+import {Progress} from '@/components/ui/progress';
+import {Table,TableHeader,TableBody,TableRow,TableHead,TableCell} from '@/components/ui/table';
+import type {WorkData,Task,Project,Command} from '@/lib/work-types';
+import {Avatar,Empty,Tick,localDay} from './ui';
+export function TaskRow({task:t,data,open,change,compact=false,go}:{task:Task;data:WorkData;open:(id:string)=>void;change:(t:Task,p:Record<string,unknown>)=>void;compact?:boolean;go?:(id:string)=>void}){const p=data.projects.find(p=>data.links.some(l=>l.task_id===t.id&&l.project_id===p.id));return <div className={'task-row '+(t.completed?'completed':'')}><Tick checked={!!t.completed} onChange={()=>change(t,{completed:1-t.completed})} label={t.completed?'Вернуть в работу':'Завершить задачу'}/><button className="task-title" onClick={()=>open(t.id)}>{t.title}</button>{p&&(go?<button className="tag project-tag" onClick={()=>go(p.id)}><ProjectIcon project={p} small/>{p.name}</button>:<span className="tag project-tag"><ProjectIcon project={p} small/>{p.name}</span>)}{!compact&&<Avatar member={data.members.find(m=>m.id===t.assignee)}/>}<span className={'due '+(isTaskOverdue(t,data,localDay())?'overdue':'')}><DuePicker compact value={t.due} details={data.taskDetails?.[t.id]} onChange={p=>change(t,p)}/></span></div>;}
+export function ProjectCards({data,go,archived=false,create}:{data:WorkData;go:(id:string)=>void;archived?:boolean;create?:()=>void}){return <div className="project-cards">{create&&<button className="project-card create-project-card" onClick={create}><span className="project-create-icon"><Plus size={24}/></span><strong>Создать проект</strong></button>}{data.projects.filter(p=>archived||!p.archived).map(p=><button className="project-card" key={p.id} onClick={()=>go(p.id)}><ProjectIcon project={p}/><div><strong>{p.name}</strong>{!!p.archived&&<small>В архиве</small>}</div></button>)}</div>;}
+export function TaskViews({scope,tasks,data,project,view,open,change,command,create,newTaskId,group,settings,update,go,personView=false,calendarControls}:{tasks:Task[];data:WorkData;project?:Project;view:string;open:(id:string)=>void;change:(t:Task,p:Record<string,unknown>)=>void;command:Command;create:(defaults?:Record<string,unknown>)=>Promise<string|undefined>;newTaskId?:string|null;group:string;settings?:ViewSettings;update:(p:Partial<ViewSettings>)=>void;go?:(id:string)=>void;personView?:boolean;scope?:string;calendarControls?:CalendarControls}){const sections=makeTaskGroups(tasks,data,group,localDay(),project,settings);const groupTasks=(id:string)=>sections.find(s=>s.id===id)?.tasks||[];
+const prefs=settings||defaultViewSettings(project?.id||'mine');
+if(view==='dashboard')return <DashboardView tasks={tasks} data={data} project={project} settings={prefs} update={update} open={open} change={change} go={go}/>;
+if(view==='calendar')return <CalendarView tasks={tasks} data={data} settings={prefs} update={update} open={open} change={change} command={command} create={create} controls={calendarControls} projectId={project?.id}/>;
+if(view==='files')return <FilesView tasks={tasks} data={data} open={open} settings={prefs} update={update}/>;
+if(view==='timeline'||view==='gantt')return <TimelineView tasks={tasks} data={data} project={project} open={open} settings={prefs} update={update} command={command} create={create} controls={calendarControls}/>;
+if(view==='board')return <div className="board">{sections.filter(s=>!s.headingOnly).map(s=><section className="board-column" key={s.id} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain'),t=tasks.find(t=>t.id===id);if(!t)return;if(group==='assignee'){change(t,{assignee:s.id==='none'?null:s.id});return;}if(group==='priority'){change(t,{priority:s.id});return;}if(group==='status'){change(t,{completed:s.id==='done'?1:0});return;}if(group==='sections'&&project)void command('task.link',{task_id:id,project_id:project.id,section_id:s.id}).catch(()=>{});}}><h3>{s.depth&&<small>{sections.find(g=>g.id===s.id.split('/')[0])?.name} / </small>}{s.name}<span>{groupTasks(s.id).length}</span></h3>{groupTasks(s.id).map(t=><article className="board-card" key={t.id} draggable={(!settings||settings.subgroup==='none')&&(group==='assignee'||group==='priority'||group==='status'||group==='sections'&&!!project)} onDragStart={e=>e.dataTransfer.setData('text/plain',t.id)}><div><Tick checked={!!t.completed} onChange={()=>change(t,{completed:1-t.completed})} label="Завершение задачи"/><button className={'task-title '+(t.completed?'completed':'')} onClick={()=>open(t.id)}>{t.title}</button></div><footer><AssigneePicker value={t.assignee} data={data} onChange={assignee=>change(t,{assignee})}/><DuePicker compact value={t.due} details={data.taskDetails?.[t.id]} onChange={p=>change(t,p)}/><MessageSquare size={13}/><small>{data.comments.filter(c=>c.task_id===t.id).length}</small></footer></article>)}<button className="board-add-task" onClick={()=>void create({...taskCreateContext(s.id,group,data,localDay(),project,settings),_keepView:true}).then(id=>{if(id)open(id);})}><Plus size={15}/>Добавить задачу</button></section>)}</div>;
+return <ProjectTaskTable scope={scope} tasks={tasks} data={data} project={project} open={open} change={change} command={command} create={create} newTaskId={newTaskId} group={group} settings={settings} update={update} go={go} personView={personView}/>;
+}

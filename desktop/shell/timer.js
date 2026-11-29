@@ -1,0 +1,2 @@
+window.workShell.onState(s=>{if(!s.timer)return;document.getElementById('clock').textContent=String(Math.floor(s.remaining/60)).padStart(2,'0')+':'+String(s.remaining%60).padStart(2,'0');document.getElementById('toggle').textContent=s.running?'Пауза':'Начать';});
+document.getElementById('toggle').onclick=()=>window.workShell.action('timer-toggle');document.getElementById('stop').onclick=()=>window.workShell.action('timer-stop');

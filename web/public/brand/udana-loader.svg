@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <style>
+    .u-bar { animation: udana-wave 1.2s ease-in-out infinite; }
+    .u-bar-1 { animation-delay: 0s; }
+    .u-bar-2 { animation-delay: 0.15s; }
+    .u-bar-3 { animation-delay: 0.3s; }
+    @keyframes udana-wave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+  @media(prefers-reduced-motion:reduce){.u-bar{animation:none}}
+  </style>
+  <rect class="u-bar u-bar-1" x="8" y="10" width="8" height="20" rx="4" fill="#FF6B4A" />
+  <rect class="u-bar u-bar-2" x="20" y="18" width="8" height="20" rx="4" fill="#FF6B4A" />
+  <rect class="u-bar u-bar-3" x="32" y="10" width="8" height="20" rx="4" fill="#FF6B4A" />
+</svg>

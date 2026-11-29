@@ -1,0 +1,13 @@
+'use client';
+import {useState} from 'react';
+import {Menu,Plus,ChevronLeft,ChevronRight,Clock,Users,BookOpen} from 'lucide-react';
+import {useSidebar} from '@/components/ui/sidebar';
+import {Avatar} from './ui';
+import type {WorkData} from '@/lib/work-types';
+import type {SearchRequest,SavedSearch} from '@/lib/work-search';
+import {Popover,PopoverContent,PopoverTrigger} from '@/components/ui/popover';
+import {GlobalSearch} from './global-search';
+export function WorkChrome({data,submit,openTask,create,go,profile,createProject,createPortfolio,saved,knowledgeMode=false}:{data:WorkData;knowledgeMode?:boolean;saved?:SavedSearch[];submit:(s:SearchRequest)=>void;openTask:(id:string)=>void;create:()=>void;go:(v:string)=>void;profile:()=>void;createProject:()=>void;createPortfolio:()=>void}){
+ const {toggleSidebar}=useSidebar();const [creating,setCreating]=useState(false);
+ return <><header className="app-topbar"><button className="app-menu" aria-label="Показать или скрыть боковую панель" onClick={toggleSidebar}><Menu size={20}/></button><Popover open={creating} onOpenChange={setCreating}><PopoverTrigger className="app-create"><span><Plus size={17}/></span>Создать</PopoverTrigger><PopoverContent align="start" className="task-picker-menu"><button onClick={()=>{setCreating(false);create();}}>Задача</button><button onClick={()=>{setCreating(false);createProject();}}>Проект</button><button onClick={()=>{setCreating(false);createPortfolio();}}>Портфель</button><button onClick={()=>{setCreating(false);go('knowledge-new');}}>Страница</button></PopoverContent></Popover><div className="app-history"><button aria-label="Назад" onClick={()=>history.back()}><ChevronLeft size={18}/></button><button aria-label="Вперёд" onClick={()=>history.forward()}><ChevronRight size={18}/></button><button aria-label="Мои задачи" onClick={()=>go('mine')}><Clock size={19}/></button></div><GlobalSearch key={data.me.id} data={data} saved={saved} submit={submit} openTask={openTask} go={go}/></header><aside className="mode-rail"><button className={knowledgeMode?'':'mode-current'} onClick={()=>go('home')} aria-label="Udana"><span><img className="udana-app-icon" src="/brand/udana-icon.svg" width="32" height="32" alt=""/></span><small>Udana</small></button><button className={knowledgeMode?'mode-current':''} onClick={()=>go('knowledge')} aria-label="База знаний"><span><BookOpen size={22}/></span><small>Knowledge</small></button><div className="rail-bottom"><button aria-label="Команда" onClick={()=>go('team')}><Users size={20}/></button><button aria-label="Настройки профиля" onClick={profile}><Avatar member={data.me}/></button></div></aside></>;
+}

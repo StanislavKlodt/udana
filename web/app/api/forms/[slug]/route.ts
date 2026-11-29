@@ -1,0 +1,11 @@
+import {z} from 'zod';
+import {currentAccount,requireAccount,throttle} from '@/lib/auth';
+import {database,WorkError,sameOrigin,failure} from '@/lib/work-server';
+import {decodeForm} from '@/lib/project-form-server';
+import {submitProjectForm} from '@/lib/project-form-submit';
+import {formRequestBody} from '@/lib/form-request-body';
+export const dynamic='force-dynamic';
+const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
+async function slugOf(context:{params:Promise<{slug:string}>}){const {slug}=await context.params;if(!/^[a-f0-9]{48}$/.test(slug))throw new WorkError('Форма не найдена.',404);return slug;}
+export async function GET(_request:Request,context:{params:Promise<{slug:string}>}){try{const slug=await slugOf(context);const row=await database().prepare('SELECT f.* FROM work.project_forms f JOIN work.projects p ON p.id=f.project_id WHERE f.slug=? AND f.enabled=true AND f.deleted=false AND p.archived=0').bind(slug).first();if(!row)throw new WorkError('Форма недоступна.',404);const f=decodeForm(row),d=f.published!;if(d.settings.access==='team')await requireAccount();return Response.json({definition:{name:d.name,description:d.description,questions:d.questions.map(({mapping,...q})=>({...q,mapping:null})),settings:{confirmation:d.settings.confirmation,another:d.settings.another}},version:f.publishedVersion},{headers});}catch(e){return failure(e);}}
+export async function POST(request:Request,context:{params:Promise<{slug:string}>}){try{sameOrigin(request);const slug=await slugOf(context),input=await formRequestBody(request,8500000);if(!(await database().prepare('SELECT id FROM work.project_forms WHERE slug=? AND enabled=true AND deleted=false').bind(slug).first()))throw new WorkError('Форма недоступна.',404);const account=await currentAccount();if(account?.must_change)await requireAccount();const ip=request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'local';await throttle('form-global:'+slug,100);await throttle('form-ip:'+slug+':'+ip,15);return Response.json(await submitProjectForm(slug,input,account?.id||null),{headers});}catch(e){if(e instanceof z.ZodError)return Response.json({error:'Проверьте ответы формы.'},{status:400,headers});return failure(e);}}

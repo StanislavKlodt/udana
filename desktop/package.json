@@ -1,0 +1,68 @@
+{
+  "name": "work-desktop",
+  "version": "1.1.1",
+  "description": "Udana — задачи команды",
+  "author": "Udana Team",
+  "private": true,
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "team.work.desktop",
+    "productName": "Udana",
+    "copyright": "Udana Team",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.cjs",
+      "shell/**/*",
+      "assets/**/*",
+      "package.json",
+      "server.json"
+    ],
+    "asar": true,
+    "protocols": [
+      {
+        "name": "Udana task links",
+        "schemes": [
+          "udana",
+          "work-team"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/udana.ico",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "udana-setup-${version}-${arch}.${ext}",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Udana",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "icon": "assets/udana.png",
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity"
+    }
+  }
+}

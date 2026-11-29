@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 36" width="154" height="36" fill="none">
+  <!-- Три капсулы, образующие букву U и символизирующие колонки задач -->
+  <rect x="4" y="7" width="6.5" height="16" rx="3.25" fill="#FF6B4A" />
+  <rect x="13.5" y="14" width="6.5" height="16" rx="3.25" fill="#FF6B4A" />
+  <rect x="23" y="7" width="6.5" height="16" rx="3.25" fill="#FF6B4A" />
+
+  <!-- Название (для светлой темы просто поменяй fill="#FFFFFF" на fill="#18191B") -->
+  <text x="40" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="23" font-weight="600" letter-spacing="-0.6px" fill="#FFFFFF">Udana</text>
+</svg>

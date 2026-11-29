@@ -1,0 +1,10 @@
+import {z} from 'zod';
+import {trackingDate,trackingKey} from './time-tracking';
+import {csvNewProjectSchema} from './project-create-schema';
+export const csvTargets=['ignore','title','description','section','assignee','collaborators','start','due','completed','kind','tags','priority','sourceId','parent','parentId','dependencies','dependencyIds','estimate','estimateState','actual','actualMs','custom'] as const;
+export const csvNewFieldSchema=z.object({name:z.string().trim().min(1).max(300),type:z.enum(['text','number','enum','multi_enum','date','people'])}).strict();
+export const csvMappingSchema=z.object({column:z.number().int().min(0).max(199),target:z.enum(csvTargets),fieldId:trackingKey.optional(),newField:csvNewFieldSchema.optional()}).strict().superRefine((m,ctx)=>{if(m.target==='custom'&&(!!m.fieldId===!!m.newField))ctx.addIssue({code:'custom',message:'Выберите существующее поле или настройте новое.'});if(m.target!=='custom'&&(m.fieldId||m.newField))ctx.addIssue({code:'custom',message:'Настройки поля относятся только к пользовательской колонке.'});});
+export const csvImportInputSchema=z.object({project:trackingKey,newProject:csvNewProjectSchema.optional(),importId:z.string().uuid(),csv:z.string().max(5_000_000),separator:z.enum(['auto',',',';','\t']).default('auto'),mapping:z.array(csvMappingSchema).min(1).max(200).refine(m=>new Set(m.map(x=>x.column)).size===m.length,'Колонка сопоставлена дважды.'),dateOrder:z.enum(['mdy','dmy']).default('mdy'),members:z.record(trackingKey.nullable()).default({}).refine(v=>Object.keys(v).length<=500),aggregateTime:z.object({member:trackingKey,day:trackingDate}).strict().optional()}).strict();
+export type CsvMapping=z.infer<typeof csvMappingSchema>;
+export type CsvImportInput=z.infer<typeof csvImportInputSchema>;
+export type CsvIssue={row:number;column:number|null;message:string;level:'error'|'warning'};

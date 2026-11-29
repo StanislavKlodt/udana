@@ -1,0 +1,27 @@
+[Unit]
+Description=Work CSV import processor
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=work
+Group=work
+WorkingDirectory=/opt/work/current
+EnvironmentFile=/etc/work.env
+Environment=NODE_ENV=production
+ExecStart=/opt/work/node/bin/node worker/csv-worker.cjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=150
+RuntimeDirectory=work-csv
+RuntimeDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/work-csv
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

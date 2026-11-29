@@ -1,0 +1,14 @@
+.project-copy-dialog{width:min(600px,calc(100vw - 32px));max-width:600px;max-height:90dvh;overflow-y:auto}
+.project-copy-dialog form{display:grid;gap:18px}
+.project-copy-name{display:grid;gap:8px;font-size:13px}
+.project-copy-name input{padding:10px 12px;border:1px solid #484848;border-radius:6px;background:#202020;font-size:14px}
+.project-copy-dialog fieldset{padding:14px;border:1px solid #393939;border-radius:8px}
+.project-copy-dialog legend{padding:0 6px;font-size:13px;color:#aaa}
+.project-copy-options{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.project-copy-options label{display:flex;align-items:center;gap:9px;font-size:14px;min-width:0}
+.project-copy-options input{accent-color:#5579c6;width:15px;height:15px;flex:none}
+.project-copy-options label:has(input:disabled){opacity:.5}
+.project-copy-dialog .muted{font-size:12px;line-height:1.5;margin:0}
+.project-copy-dialog fieldset .muted{margin-top:14px}
+.project-copy-dialog [data-slot="dialog-footer"]{position:sticky;bottom:-24px;background:#202020;border-top:1px solid #393939;margin:0 -24px -24px;padding:12px 24px;z-index:1}
+@media(max-width:480px){.project-copy-options{grid-template-columns:1fr}}
